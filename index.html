@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cairn — A local-first bookmark manager</title>
+  <meta name="description" content="A local-first bookmark manager that lives in your browser. Save, tag, search. Export to HTML or JSON whenever you want." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a href="./" class="brand">
+        <span class="brand-mark">C</span>
+        <span class="brand-name">Cairn</span>
+      </a>
+      <nav class="nav">
+        <button id="add-btn" class="btn-primary">Add bookmark</button>
+        <button id="import-btn" class="btn-ghost">Import</button>
+        <button id="export-btn" class="btn-ghost">Export</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <input id="search" type="search" placeholder="Search bookmarks…" aria-label="Search bookmarks" />
+        <div id="tag-filter" class="tag-filter"></div>
+      </div>
+      <ul id="bookmark-list" class="bookmark-list"></ul>
+    </aside>
+
+    <section class="detail" id="detail">
+      <div class="empty-state" id="empty-state">
+        <h2>No bookmark selected</h2>
+        <p>Pick a bookmark from the list, or add a new one.</p>
+      </div>
+
+      <article class="detail-pane" id="detail-pane" hidden>
+        <h2 id="detail-title" class="detail-title"></h2>
+        <a id="detail-url" class="detail-url" target="_blank" rel="noopener"></a>
+        <div id="detail-tags" class="detail-tags"></div>
+        <p id="detail-notes" class="detail-notes"></p>
+        <div class="detail-footer">
+          <span id="detail-meta" class="meta"></span>
+          <div class="detail-actions">
+            <button id="copy-url" class="btn-ghost">Copy URL</button>
+            <button id="delete-bookmark" class="btn-danger">Delete</button>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p>© <span id="year"></span> <a href="https://FulledStacked.github.io/understory" style="color:inherit">Understory Studio</a> · Cairn is part of the Understory family</p>
+      <p class="small">Your bookmarks live in your browser. Export to keep them.</p>
+    </div>
+  </footer>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h3 id="modal-title">Add bookmark</h3>
+      <form id="bookmark-form">
+        <label>URL<input id="form-url" type="url" required placeholder="https://example.com" /></label>
+        <label>Title<input id="form-title" type="text" placeholder="Optional" /></label>
+        <label>Tags<input id="form-tags" type="text" placeholder="design, reading, tools" /></label>
+        <label>Notes<textarea id="form-notes" rows="3" placeholder="Why is this worth keeping?"></textarea></label>
+        <div class="modal-actions">
+          <button type="button" class="btn-ghost" data-close>Cancel</button>
+          <button type="submit" class="btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <input id="import-file" type="file" accept=".html,.htm,.json" hidden />
+
+  <script src="app.js"></script>
+</body>
+</html>
